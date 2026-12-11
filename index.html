@@ -34,7 +34,6 @@
       line-height: 1.6;
     }
 
-    /* Header */
     header {
       background: var(--wood-dark);
       color: #fff;
@@ -81,7 +80,6 @@
       background: #9f602d;
     }
 
-    /* Hero */
     .hero {
       background: linear-gradient(135deg, #4b2f1d 0%, #2c1a0f 100%);
       color: #fff;
@@ -126,7 +124,6 @@
       font-weight: 600;
     }
 
-    /* Layout Container */
     .container {
       max-width: 1100px;
       margin: 0 auto;
@@ -145,7 +142,6 @@
       font-size: 0.95rem;
     }
 
-    /* Catalog Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -213,7 +209,6 @@
       color: #fff;
     }
 
-    /* Wood Options */
     .wood-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -240,7 +235,6 @@
       color: var(--muted);
     }
 
-    /* Order & Estimator Box */
     .order-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -302,7 +296,6 @@
       background: #fff;
     }
 
-    /* Summary Card */
     .summary-panel {
       background: var(--surface-alt);
       border-radius: 12px;
@@ -387,7 +380,6 @@
       text-decoration: underline;
     }
 
-    /* Dhivehi RTL support when toggled */
     body.dv {
       direction: rtl;
     }
@@ -399,15 +391,15 @@
     <div class="nav-wrap">
       <div class="brand">
         <h1 id="brandTitle">Custom Woodwork & Furniture</h1>
-        <p id="brandSub">Handcrafted to Order • Maldives</p>
+        <p id="brandSub">Handcrafted to Order &bull; Maldives</p>
       </div>
-      <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">ދިވެހި</button>
+      <button type="button" class="lang-btn" id="langToggle">&#2774;&#2787;&#2795;&#2796;&#2787;</button>
     </div>
   </header>
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="badge" id="heroBadge">Built to Order • Quality Timber</div>
+      <div class="badge" id="heroBadge">Built to Order &bull; Quality Timber</div>
       <h2 id="heroTitle">Custom Furniture Built to Your Exact Size & Wood Choice</h2>
       <p id="heroDesc">Choose your furniture piece, select from 6 durable wood types, get an instant price estimate in MVR, and send your order straight to WhatsApp.</p>
       <a href="#order-section" class="cta-btn" id="heroCta">Calculate Price & Order</a>
@@ -415,17 +407,14 @@
   </section>
 
   <main class="container">
-    <!-- Furniture Categories -->
     <h2 class="section-title" id="catTitle">Furniture Catalog</h2>
     <p class="section-sub" id="catSub">Tap any item to load it into the price calculator below.</p>
     <div class="grid" id="productGrid"></div>
 
-    <!-- Wood Types -->
     <h2 class="section-title" id="woodTitle">Available Wood & Board Options</h2>
     <p class="section-sub" id="woodSub">Every order is crafted using your preferred timber or board material.</p>
     <div class="wood-grid" id="woodGrid"></div>
 
-    <!-- Estimator & Order Form -->
     <section id="order-section">
       <h2 class="section-title" id="calcTitle">Instant Cost Estimator & Order Request</h2>
       <p class="section-sub" id="calcSub">Select your options below to estimate the cost and send your order via WhatsApp.</p>
@@ -434,26 +423,26 @@
         <div class="form-grid">
           <div class="form-group">
             <label for="itemSelect" id="lblItem">Furniture Item</label>
-            <select id="itemSelect" onchange="calculateTotal()"></select>
+            <select id="itemSelect"></select>
           </div>
 
           <div class="form-group">
             <label for="woodSelect" id="lblWood">Wood / Material Type</label>
-            <select id="woodSelect" onchange="calculateTotal()"></select>
+            <select id="woodSelect"></select>
           </div>
 
           <div class="form-group">
             <label for="sizeSelect" id="lblSize">Size / Tier</label>
-            <select id="sizeSelect" onchange="calculateTotal()">
-              <option value="1" data-en="Standard Size (1.0x)" data-dv="އާދައިގެ ސައިޒް (1.0x)">Standard Size (1.0x)</option>
-              <option value="1.25" data-en="Large / Queen (+25%)" data-dv="ބޮޑު ސައިޒް (+25%)">Large / Queen (+25%)</option>
-              <option value="1.45" data-en="Extra Large / King (+45%)" data-dv="އެންމެ ބޮޑު ސައިޒް (+45%)">Extra Large / King (+45%)</option>
+            <select id="sizeSelect">
+              <option value="1" data-en="Standard Size (1.0x)" data-dv="&#2762;&#2787;&#2763;&#2790;&#2786;&#2780;&#2790; &#2794;&#2787;&#2779;&#2790; (1.0x)">Standard Size (1.0x)</option>
+              <option value="1.25" data-en="Large / Queen (+25%)" data-dv="&#2763;&#2784;&#2771;&#2790; &#2794;&#2787;&#2779;&#2790; (+25%)">Large / Queen (+25%)</option>
+              <option value="1.45" data-en="Extra Large / King (+45%)" data-dv="&#2762;&#2785;&#2786;&#2787; &#2763;&#2784;&#2771;&#2790; &#2794;&#2787;&#2779;&#2790; (+45%)">Extra Large / King (+45%)</option>
             </select>
           </div>
 
           <div class="form-group">
             <label for="qtyInput" id="lblQty">Quantity</label>
-            <input type="number" id="qtyInput" value="1" min="1" max="20" oninput="calculateTotal()" />
+            <input type="number" id="qtyInput" value="1" min="1" max="20" />
           </div>
 
           <div class="form-group">
@@ -499,7 +488,7 @@
           </div>
 
           <div>
-            <button class="whatsapp-btn" id="waBtn" onclick="sendWhatsAppOrder()">Send Order via WhatsApp</button>
+            <button type="button" class="whatsapp-btn" id="waBtn">Send Order via WhatsApp</button>
             <p class="note" id="estNote" style="margin-top: 10px;">
               * Final price may vary slightly depending on custom measurements, hardware, and island boat freight.
             </p>
@@ -510,7 +499,7 @@
   </main>
 
   <footer>
-    <p id="footerWorkshop">Custom Woodwork & Furniture • WhatsApp: +960 7429284</p>
+    <p id="footerWorkshop">Custom Woodwork & Furniture &bull; WhatsApp: +960 7429284</p>
     <p style="margin-top: 6px;">
       <a href="privacy.html" id="footerPrivacy">Privacy Policy</a> &bull;
       <a href="terms.html" id="footerTerms">Ordering &amp; Delivery Terms</a>
@@ -519,158 +508,33 @@
   </footer>
 
   <script>
-    // =========================================================
-    // EASY EDIT SECTION: CHANGE WHATSAPP NUMBER & PRICES HERE
-    // =========================================================
     const WHATSAPP_NUMBER = "9607429284";
 
     const PRODUCTS = [
       {
         id: "bed",
         en: "Bed Frame",
-        dv: "އެނދު",
+        dv: "\u0787\u07ac\u0782\u07b0\u078b\u07aa",
         descEn: "Sturdy custom-built bed frame crafted to your mattress dimensions.",
-        descDv: "ބޭނުންވާ ސައިޒަކަށް ވަރުގަދަކޮށް ޖަހައިދޭ އެނދު.",
+        descDv: "\u0784\u07ad\u0787\u07b0\u0782\u07aa\u0787\u07a7\u0783\u07a6 \u0790\u07a7\u0787\u07b0\u0792\u07ac\u0787\u07a8\u0787\u07a7\u0780\u07a6\u078d\u07b0 \u0788\u07a7\u0783\u07aa\u078e\u07a6\u078b\u07a6\u0780\u07a6\u0782\u07b0 \u0796\u07a6\u0780\u07a7\u0787\u07a8\u078b\u07ad\u0787\u07b0 \u0787\u07ac\u0782\u07b0\u078b\u07aa.",
         baseMvr: 5500
       },
       {
         id: "headboard_plain",
         en: "Headboard (Without Storage)",
-        dv: "ހެޑްބޯޑް (ސްޓޯރޭޖް ނުލާ)",
+        dv: "\u0780\u07ac\u0789\u07b0\u0784\u07af\u0789\u07b0 (\u0790\u07b0\u0793\u07c0\u0783\u07ad\u078a\u07b0 \u0782\u07aa\u078d\u07a7)",
         descEn: "Clean, solid timber headboard with smooth modern or classic finish.",
-        descDv: "ރީތި ފިނިޝިންގއަކާއެކު ޖަހައިދޭ އާދައިގެ ހެޑްބޯޑް.",
+        descDv: "\u0783\u07a9\u0787\u07b0\u078b\u07a8 \u078a\u07a8\u0782\u07a8\u0797\u07a8\u0782\u07b0\u078e\u07a6\u0787\u07a8\u0787\u07a7\u0780\u07a6\u078d\u07a6\u0787\u07ac\u0787\u07a8 \u0796\u07a6\u0780\u07a7\u0787\u07a8\u078b\u07ad\u0787\u07b0 \u0787\u07a7\u0780\u07a7\u078b\u07a6\u0782\u07b0\u0791\u07ac \u0780\u07ac\u0789\u07b0\u0784\u07af\u0789\u07b0.",
         baseMvr: 1800
       },
       {
         id: "headboard_storage",
         en: "Headboard (With Storage)",
-        dv: "ހެޑްބޯޑް (ސްޓޯރޭޖާއެކު)",
+        dv: "\u0780\u07ac\u0789\u07b0\u0784\u07af\u0789\u07b0 (\u0790\u07b0\u0793\u07c0\u0783\u07ad\u078a\u07a7\u0787\u07a7\u0780\u07a6\u0782\u07b0)",
         descEn: "Space-saving headboard featuring built-in shelves or hidden compartments.",
-        descDv: "ތަކެތި ބެހެއްޓޭނެ ވަތްގަނޑު/ހަރުތަކާއެކު ޖަހައިދޭ ހެޑްބޯޑް.",
+        descDv: "\u0784\u07a6\u078e\u07ac\u078b\u07a8 \u0784\u07ac\u0780\u07ac\u0782\u07b0\u0793\u07a9\u0782\u07a7\u0787\u07ac \u0788\u07a7\u078d\u07b0\u078e\u07a6\u0782\u07a9\u0797\u07aa/\u0780\u07a6\u0783\u07aa\u0787\u07a6\u0782\u07b0\u0787\u07a7\u0780\u07a6\u0782\u07b0 \u0796\u07a6\u0780\u07a7\u0787\u07a8\u078b\u07ad\u0787\u07b0 \u0780\u07ac\u0789\u07b0\u0784\u07af\u0789\u07b0.",
         baseMvr: 2900
       },
       {
         id: "dressing_table",
         en: "Dressing Table",
-        dv: "ޑްރެސިންގ ޓޭބަލް",
-        descEn: "Custom vanity table with smooth-glide drawers and mirror frame.",
-        descDv: "ވަތްގަނޑުތަކާއި ލޯގަނޑު ފްރޭމާއެކު ޖަހައިދޭ ޑްރެސިންގ ޓޭބަލް.",
-        baseMvr: 4200
-      },
-      {
-        id: "studying_table",
-        en: "Studying Table",
-        dv: "ކިޔަވާ މޭޒު",
-        descEn: "Durable desk for students or home offices with optional drawers.",
-        descDv: "ކިޔެވުމަށާއި އޮފީސް މަސައްކަތަށް ހާއްސަ ވަރުގަދަ މޭޒު.",
-        baseMvr: 2600
-      },
-      {
-        id: "side_table",
-        en: "Side Table",
-        dv: "ސައިޑް ޓޭބަލް",
-        descEn: "Compact bedside table with drawer and lower shelf storage.",
-        descDv: "އެނދު ކައިރީގައި ބަހައްޓާ ކުޑަ މޭޒު.",
-        baseMvr: 1400
-      },
-      {
-        id: "door",
-        en: "Custom Door",
-        dv: "ދޮރު",
-        descEn: "Solid heavy-duty interior or main entrance wooden door.",
-        descDv: "ގޭގެ އެތެރެއާއި ބޭރު ދޮރުތަކަށް ވަރުގަދަކޮށް ޖަހައިދޭ ލަކުޑި ދޮރު.",
-        baseMvr: 4500
-      },
-      {
-        id: "tv_rack",
-        en: "TV Rack",
-        dv: "ޓީވީ ރެކް",
-        descEn: "Modern entertainment console with cable space and storage cabinets.",
-        descDv: "ޓީވީއާއި ސާމާނު ބެހެއްޓޭނެ ޖާގައާއެކު ޖަހައިދޭ ޓީވީ ރެކް.",
-        baseMvr: 3400
-      }
-    ];
-
-    // Multiplier adjusts base item price based on chosen wood grade
-    const WOODS = [
-      { id: "mercantile", en: "Mercantile Hardwood", dv: "މާކަންޓައިލް ހާޑްވުޑް", noteEn: "Strong & budget-friendly", noteDv: "ވަރުގަދަ އަދި އަގުހެޔޮ", mult: 1.0 },
-      { id: "teak", en: "Teak (Haivakaru)", dv: "ހައިވަކަރު (ޓީކް)", noteEn: "Premium durability & grain", noteDv: "އެންމެ މޮޅު އަދި ދިގު މުއްދަތަކަށް ދެމިހުންނަ", mult: 1.65 },
-      { id: "balau", en: "Balau", dv: "ބަލާއު", noteEn: "Heavy-duty structural timber", noteDv: "ބަރު މަސައްކަތަށް ވަރަށް ވަރުގަދަ ލަކުޑިއެއް", mult: 1.35 },
-      { id: "pine", en: "Kiln-Dried Pine", dv: "ކިލްން-ޑްރައިޑް ޕައިން", noteEn: "Light color & smooth finish", noteDv: "އަލި ކުލައެއްގެ އޮމާން ލަކުޑިއެއް", mult: 0.95 },
-      { id: "marine_ply", en: "Marine Plywood", dv: "މެރިން ޕްލައިވުޑް", noteEn: "Moisture-resistant board", noteDv: "ތެތްކަމަށް ކެތްކުރާ ޕްލައިވުޑް", mult: 0.9 },
-      { id: "blockboard", en: "Blockboard", dv: "ބްލޮކްބޯޑް", noteEn: "Flat, warp-resistant panels", noteDv: "ސީދާކޮށް ހުންނަ ލުއި ބޯޑް", mult: 0.85 }
-    ];
-
-    // =========================================================
-    // APP LOGIC
-    // =========================================================
-    let currentLang = "en";
-
-    const UI_TEXT = {
-      en: {
-        langBtn: "ދިވެހި",
-        brandTitle: "Custom Woodwork & Furniture",
-        brandSub: "Handcrafted to Order • Maldives",
-        heroBadge: "Built to Order • Quality Timber",
-        heroTitle: "Custom Furniture Built to Your Exact Size & Wood Choice",
-        heroDesc: "Choose your furniture piece, select from 6 durable wood types, get an instant price estimate in MVR, and send your order straight to WhatsApp.",
-        heroCta: "Calculate Price & Order",
-        catTitle: "Furniture Catalog",
-        catSub: "Tap any item to load it into the price calculator below.",
-        selectBtn: "Select",
-        fromText: "From MVR",
-        woodTitle: "Available Wood & Board Options",
-        woodSub: "Every order is crafted using your preferred timber or board material.",
-        calcTitle: "Instant Cost Estimator & Order Request",
-        calcSub: "Select your options below to estimate the cost and send your order via WhatsApp.",
-        lblItem: "Furniture Item",
-        lblWood: "Wood / Material Type",
-        lblSize: "Size / Tier",
-        lblQty: "Quantity",
-        lblName: "Your Name *",
-        lblPhone: "Your Phone / Viber / WhatsApp *",
-        lblAddress: "Island / Delivery Address *",
-        lblNotes: "Custom Dimensions or Notes (Optional)",
-        phName: "e.g. Ahmed Ali",
-        phPhone: "e.g. 7XXXXXX",
-        phAddress: "e.g. N. Manadhoo / Male' Boat",
-        phNotes: "e.g. 6ft x 5ft, natural varnish finish...",
-        sumTitle: "Order Summary",
-        sumItemLbl: "Item:",
-        sumWoodLbl: "Wood:",
-        sumSizeLbl: "Size & Qty:",
-        estLabel: "Estimated Total (MVR)",
-        waBtn: "Send Order via WhatsApp",
-        estNote: "* Final price may vary slightly depending on custom measurements, hardware, and island boat freight.",
-        footerWorkshop: "Custom Woodwork & Furniture • WhatsApp: +960 7429284",
-        footerPrivacy: "Privacy Policy",
-        footerTerms: "Ordering & Delivery Terms",
-        alertMissing: "Please enter your Name, Phone number, and Island/Address before sending your order."
-      },
-      dv: {
-        langBtn: "English",
-        brandTitle: "ކަސްޓަމް ވުޑްވޯކް އެންޑް ފަރުނީޗަރު",
-        brandSub: "އޯޑަރަށް ޖަހައިދޭ ފަރުނީޗަރު • ދިވެހިރާއްޖެ",
-        heroBadge: "އޯޑަރަށް ޖަހައިދެވޭ • ކޮލިޓީ ލަކުޑި",
-        heroTitle: "ބޭނުންވާ ސައިޒަކާއި ލަކުޑިއަކުން ފަރުނީޗަރު ޖަހައިދެން",
-        heroDesc: "ބޭނުންވާ ފަރުނީޗަރާއި ލަކުޑީގެ ބާވަތް ހިޔާރުކޮށް، ވަގުތުން އަގު ބަލާލުމަށްފަހު ވަޓްސްއެޕް މެދުވެރިކޮށް އޯޑަރު ފޮނުވާލައްވާ.",
-        heroCta: "އަގު ބަލާ އަދި އޯޑަރު ކުރޭ",
-        catTitle: "ފަރުނީޗަރު ކެޓަލޮގް",
-        catSub: "އަގު ބެލުމަށް ބޭނުންވާ އައިޓަމަކަށް ފިއްތާލައްވާ.",
-        selectBtn: "ހިޔާރުކުރޭ",
-        fromText: "ފެށޭ އަގު MVR",
-        woodTitle: "ލިބެންހުރި ލަކުޑިއާއި ބޯޑުގެ ބާވަތްތައް",
-        woodSub: "ކޮންމެ އޯޑަރެއްވެސް ޖަހައިދެވޭނީ ތިޔަބޭފުޅުން ހިޔާރުކުރައްވާ ލަކުޑިއަކުން.",
-        calcTitle: "އަގު ބަލާ ކެލްކިއުލޭޓަރު އަދި އޯޑަރު ފޯމް",
-        calcSub: "ތިރީގައިވާ ބައިތައް ފުރިހަމަކުރުމަށްފަހު ވަޓްސްއެޕްއަށް އޯޑަރު ފޮނުވާލައްވާ.",
-        lblItem: "ފަރުނީޗަރުގެ ބާވަތް",
-        lblWood: "ލަކުޑި / ބޯޑުގެ ބާވަތް",
-        lblSize: "ސައިޒް",
-        lblQty: "އަދަދު",
-        lblName: "ނަން *",
-        lblPhone: "ފޯނު / ވައިބަރ / ވަޓްސްއެޕް ނަންބަރު *",
-        lblAddress: "ރަށް / އެޑްރެސް *",
-        lblNotes: "އިތުރު މައުލޫމާތު ނުވަތަ ސައިޒް (އޮޕްޝަނަލް)",
-        phName: "މިސާލަކަށް: އަހުމަދު އަލީ",
-        phPhone: "މިސާލަކަށް: 7XXXXXX",
-        phAddress: "މިސާލަކަށް: ނ. މަނަދ
