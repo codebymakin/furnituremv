@@ -623,6 +623,10 @@
         lblPhone: "Your Phone / Viber / WhatsApp *",
         lblAddress: "Island / Delivery Address *",
         lblNotes: "Custom Dimensions or Notes (Optional)",
+        phName: "e.g. Ahmed Ali",
+        phPhone: "e.g. 7XXXXXX",
+        phAddress: "e.g. N. Manadhoo / Male' Boat",
+        phNotes: "e.g. 6ft x 5ft, natural varnish finish...",
         sumTitle: "Order Summary",
         sumItemLbl: "Item:",
         sumWoodLbl: "Wood:",
@@ -630,6 +634,7 @@
         estLabel: "Estimated Total (MVR)",
         waBtn: "Send Order via WhatsApp",
         estNote: "* Final price may vary slightly depending on custom measurements, hardware, and island boat freight.",
+        footerWorkshop: "Custom Woodwork & Furniture • WhatsApp: +960 7429284",
         alertMissing: "Please enter your Name, Phone number, and Island/Address before sending your order."
       },
       dv: {
@@ -646,7 +651,7 @@
         fromText: "ފެށޭ އަގު MVR",
         woodTitle: "ލިބެންހުރި ލަކުޑިއާއި ބޯޑުގެ ބާވަތްތައް",
         woodSub: "ކޮންމެ އޯޑަރެއްވެސް ޖަހައިދެވޭނީ ތިޔަބޭފުޅުން ހިޔާރުކުރައްވާ ލަކުޑިއަކުން.",
-        calcTitle: "އަގު ބަލާ ކ্যালކިއުލޭޓަރު އަދި އޯޑަރު ފޯމް",
+        calcTitle: "އަގު ބަލާ ކެލްކިއުލޭޓަރު އަދި އޯޑަރު ފޯމް",
         calcSub: "ތިރީގައިވާ ބައިތައް ފުރިހަމަކުރުމަށްފަހު ވަޓްސްއެޕްއަށް އޯޑަރު ފޮނުވާލައްވާ.",
         lblItem: "ފަރުނީޗަރުގެ ބާވަތް",
         lblWood: "ލަކުޑި / ބޯޑުގެ ބާވަތް",
@@ -656,6 +661,10 @@
         lblPhone: "ފޯނު / ވައިބަރ / ވަޓްސްއެޕް ނަންބަރު *",
         lblAddress: "ރަށް / އެޑްރެސް *",
         lblNotes: "އިތުރު މައުލޫމާތު ނުވަތަ ސައިޒް (އޮޕްޝަނަލް)",
+        phName: "މިސާލަކަށް: އަހުމަދު އަލީ",
+        phPhone: "މިސާލަކަށް: 7XXXXXX",
+        phAddress: "މިސާލަކަށް: ނ. މަނަދޫ / މާލޭ ބޯޓު",
+        phNotes: "މިސާލަކަށް: 6 ފޫޓު × 5 ފޫޓު، ނެޗުރަލް ވާނިޝް...",
         sumTitle: "އޯޑަރުގެ ހުލާސާ",
         sumItemLbl: "އައިޓަމް:",
         sumWoodLbl: "ލަކުޑި:",
@@ -663,6 +672,7 @@
         estLabel: "ލަފާކުރެވޭ ޖުމްލަ އަގު (MVR)",
         waBtn: "ވަޓްސްއެޕް މެދުވެރިކޮށް އޯޑަރު ފޮނުވާ",
         estNote: "* ކަސްޓަމް ސައިޒާއި ބޯޓު ނާލުގެ ސަބަބުން ފައިނަލް އަގަށް ކުޑަ ބަދަލެއް އައުމަކީ އެކަށީގެންވާ ކަމެކެވެ.",
+        footerWorkshop: "ކަސްޓަމް ވުޑްވޯކް އެންޑް ފަރުނީޗަރު • ވަޓްސްއެޕް: 7429284 960+",
         alertMissing: "އޯޑަރު ފޮނުވުމުގެ ކުރިން ނަމާއި، ފޯނު ނަންބަރު އަދި ރަށް ޖައްސަވާ."
       }
     };
@@ -725,7 +735,6 @@
       if (prevItem) itemSelect.value = prevItem;
       if (prevWood) woodSelect.value = prevWood;
 
-      // Update size options text
       const sizeSelect = document.getElementById("sizeSelect");
       Array.from(sizeSelect.options).forEach((opt) => {
         opt.textContent = currentLang === "en" ? opt.dataset.en : opt.dataset.dv;
@@ -782,6 +791,10 @@
       document.getElementById("lblPhone").textContent = t.lblPhone;
       document.getElementById("lblAddress").textContent = t.lblAddress;
       document.getElementById("lblNotes").textContent = t.lblNotes;
+      document.getElementById("custName").placeholder = t.phName;
+      document.getElementById("custPhone").placeholder = t.phPhone;
+      document.getElementById("custAddress").placeholder = t.phAddress;
+      document.getElementById("custNotes").placeholder = t.phNotes;
       document.getElementById("sumTitle").textContent = t.sumTitle;
       document.getElementById("sumItemLbl").textContent = t.sumItemLbl;
       document.getElementById("sumWoodLbl").textContent = t.sumWoodLbl;
@@ -789,6 +802,7 @@
       document.getElementById("estLabel").textContent = t.estLabel;
       document.getElementById("waBtn").textContent = t.waBtn;
       document.getElementById("estNote").textContent = t.estNote;
+      document.getElementById("footerWorkshop").textContent = t.footerWorkshop;
 
       renderCatalogAndWoods();
       calculateTotal();
