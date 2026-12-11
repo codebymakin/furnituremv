@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Woodwork & Furniture | Maldives</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --surface: #ffffff;
+      --surface-alt: #efe9df;
+      --wood-dark: #3b2416;
+      --wood-mid: #6e4429;
+      --wood-accent: #b8743b;
+      --text: #241911;
+      --muted: #6c5d52;
+      --border: #dfd5c7;
+      --whatsapp: #1f8f4e;
+      --whatsapp-hover: #17733e;
+      --radius: 12px;
+      --shadow: 0 6px 20px rgba(59, 36, 22, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "MV Boli", "Faruma", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: var(--wood-dark);
+      color: #fff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: #dfd3c3;
+    }
+
+    .lang-btn {
+      background: var(--wood-accent);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .lang-btn:hover {
+      background: #9f602d;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #4b2f1d 0%, #2c1a0f 100%);
+      color: #fff;
+      padding: 44px 20px;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      color: #f4dec4;
+    }
+
+    .hero h2 {
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      color: #e6dacb;
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--wood-accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      color: var(--wood-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: 0.95rem;
+    }
+
+    /* Catalog Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--wood-accent);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      color: var(--wood-dark);
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--surface-alt);
+    }
+
+    .price-tag {
+      font-weight: 700;
+      color: var(--wood-mid);
+      font-size: 0.92rem;
+    }
+
+    .select-item-btn {
+      background: var(--surface-alt);
+      color: var(--wood-dark);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .select-item-btn:hover {
+      background: var(--wood-dark);
+      color: #fff;
+    }
+
+    /* Wood Options */
+    .wood-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+
+    .wood-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .wood-pill strong {
+      display: block;
+      color: var(--wood-dark);
+      font-size: 0.96rem;
+      margin-bottom: 3px;
+    }
+
+    .wood-pill span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Order & Estimator Box */
+    .order-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+    }
+
+    @media (max-width: 820px) {
+      .order-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--wood-dark);
+    }
+
+    select, input, textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fcfbf9;
+      color: var(--text);
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--wood-accent);
+      background: #fff;
+    }
+
+    /* Summary Card */
+    .summary-panel {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .summary-panel h3 {
+      color: var(--wood-dark);
+      font-size: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .total-box {
+      background: var(--wood-dark);
+      color: #fff;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+
+    .total-box span {
+      display: block;
+      font-size: 0.8rem;
+      color: #dfd3c3;
+    }
+
+    .total-box strong {
+      font-size: 1.45rem;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .whatsapp-btn:hover {
+      background: var(--whatsapp-hover);
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 20px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    footer a {
+      color: var(--wood-mid);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Dhivehi RTL support when toggled */
+    body.dv {
+      direction: rtl;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <h1 id="brandTitle">Custom Woodwork & Furniture</h1>
+        <p id="brandSub">Handcrafted to Order • Maldives</p>
+      </div>
+      <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">ދިވެހި</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="badge" id="heroBadge">Built to Order • Quality Timber</div>
+      <h2 id="heroTitle">Custom Furniture Built to Your Exact Size & Wood Choice</h2>
+      <p id="heroDesc">Choose your furniture piece, select from 6 durable wood types, get an instant price estimate in MVR, and send your order straight to WhatsApp.</p>
+      <a href="#order-section" class="cta-btn" id="heroCta">Calculate Price & Order</a>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Furniture Categories -->
+    <h2 class="section-title" id="catTitle">Furniture Catalog</h2>
+    <p class="section-sub" id="catSub">Tap any item to load it into the price calculator below.</p>
+    <div class="grid" id="productGrid"></div>
+
+    <!-- Wood Types -->
+    <h2 class="section-title" id="woodTitle">Available Wood & Board Options</h2>
+    <p class="section-sub" id="woodSub">Every order is crafted using your preferred timber or board material.</p>
+    <div class="wood-grid" id="woodGrid"></div>
+
+    <!-- Estimator & Order Form -->
+    <section id="order-section">
+      <h2 class="section-title" id="calcTitle">Instant Cost Estimator & Order Request</h2>
+      <p class="section-sub" id="calcSub">Select your options below to estimate the cost and send your order via WhatsApp.</p>
+
+      <div class="order-box">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="itemSelect" id="lblItem">Furniture Item</label>
+            <select id="itemSelect" onchange="calculateTotal()"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="woodSelect" id="lblWood">Wood / Material Type</label>
+            <select id="woodSelect" onchange="calculateTotal()"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="sizeSelect" id="lblSize">Size / Tier</label>
+            <select id="sizeSelect" onchange="calculateTotal()">
+              <option value="1" data-en="Standard Size (1.0x)" data-dv="އާދައިގެ ސައިޒް (1.0x)">Standard Size (1.0x)</option>
+              <option value="1.25" data-en="Large / Queen (+25%)" data-dv="ބޮޑު ސައިޒް (+25%)">Large / Queen (+25%)</option>
+              <option value="1.45" data-en="Extra Large / King (+45%)" data-dv="އެންމެ ބޮޑު ސައިޒް (+45%)">Extra Large / King (+45%)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="qtyInput" id="lblQty">Quantity</label>
+            <input type="number" id="qtyInput" value="1" min="1" max="20" oninput="calculateTotal()" />
+          </div>
+
+          <div class="form-group">
+            <label for="custName" id="lblName">Your Name *</label>
+            <input type="text" id="custName" placeholder="e.g. Ahmed Ali" />
+          </div>
+
+          <div class="form-group">
+            <label for="custPhone" id="lblPhone">Your Phone / Viber / WhatsApp *</label>
+            <input type="tel" id="custPhone" placeholder="e.g. 7XXXXXX" />
+          </div>
+
+          <div class="form-group full">
+            <label for="custAddress" id="lblAddress">Island / Delivery Address *</label>
+            <input type="text" id="custAddress" placeholder="e.g. N. Manadhoo / Male' Boat" />
+          </div>
+
+          <div class="form-group full">
+            <label for="custNotes" id="lblNotes">Custom Dimensions or Notes (Optional)</label>
+            <textarea id="custNotes" rows="2" placeholder="e.g. 6ft x 5ft, natural varnish finish..."></textarea>
+          </div>
+        </div>
+
+        <div class="summary-panel">
+          <div>
+            <h3 id="sumTitle">Order Summary</h3>
+            <div class="summary-row" style="margin-top: 12px;">
+              <span id="sumItemLbl">Item:</span>
+              <strong id="sumItemVal">-</strong>
+            </div>
+            <div class="summary-row">
+              <span id="sumWoodLbl">Wood:</span>
+              <strong id="sumWoodVal">-</strong>
+            </div>
+            <div class="summary-row">
+              <span id="sumSizeLbl">Size & Qty:</span>
+              <strong id="sumSizeVal">-</strong>
+            </div>
+            <div class="total-box">
+              <span id="estLabel">Estimated Total (MVR)</span>
+              <strong id="totalPrice">MVR 0</strong>
+            </div>
+          </div>
+
+          <div>
+            <button class="whatsapp-btn" id="waBtn" onclick="sendWhatsAppOrder()">Send Order via WhatsApp</button>
+            <p class="note" id="estNote" style="margin-top: 10px;">
+              * Final price may vary slightly depending on custom measurements, hardware, and island boat freight.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="footerWorkshop">Custom Woodwork & Furniture • WhatsApp: +960 7429284</p>
+    <p style="margin-top: 6px;">
+      <a href="privacy.html" id="footerPrivacy">Privacy Policy</a> &bull;
+      <a href="terms.html" id="footerTerms">Ordering &amp; Delivery Terms</a>
+    </p>
+    <p style="margin-top: 6px;">Website built by <a href="https://codebymakin.github.io" target="_blank" rel="noopener noreferrer">code by makin</a></p>
+  </footer>
+
+  <script>
+    // =========================================================
+    // EASY EDIT SECTION: CHANGE WHATSAPP NUMBER & PRICES HERE
+    // =========================================================
+    const WHATSAPP_NUMBER = "9607429284";
+
+    const PRODUCTS = [
+      {
+        id: "bed",
+        en: "Bed Frame",
+        dv: "އެނދު",
+        descEn: "Sturdy custom-built bed frame crafted to your mattress dimensions.",
+        descDv: "ބޭނުންވާ ސައިޒަކަށް ވަރުގަދަކޮށް ޖަހައިދޭ އެނދު.",
+        baseMvr: 5500
+      },
+      {
+        id: "headboard_plain",
+        en: "Headboard (Without Storage)",
+        dv: "ހެޑްބޯޑް (ސްޓޯރޭޖް ނުލާ)",
+        descEn: "Clean, solid timber headboard with smooth modern or classic finish.",
+        descDv: "ރީތި ފިނިޝިންގއަކާއެކު ޖަހައިދޭ އާދައިގެ ހެޑްބޯޑް.",
+        baseMvr: 1800
+      },
+      {
+        id: "headboard_storage",
+        en: "Headboard (With Storage)",
+        dv: "ހެޑްބޯޑް (ސްޓޯރޭޖާއެކު)",
+        descEn: "Space-saving headboard featuring built-in shelves or hidden compartments.",
+        descDv: "ތަކެތި ބެހެއްޓޭނެ ވަތްގަނޑު/ހަރުތަކާއެކު ޖަހައިދޭ ހެޑްބޯޑް.",
+        baseMvr: 2900
+      },
+      {
+        id: "dressing_table",
+        en: "Dressing Table",
+        dv: "ޑްރެސިންގ ޓޭބަލް",
+        descEn: "Custom vanity table with smooth-glide drawers and mirror frame.",
+        descDv: "ވަތްގަނޑުތަކާއި ލޯގަނޑު ފްރޭމާއެކު ޖަހައިދޭ ޑްރެސިންގ ޓޭބަލް.",
+        baseMvr: 4200
+      },
+      {
+        id: "studying_table",
+        en: "Studying Table",
+        dv: "ކިޔަވާ މޭޒު",
+        descEn: "Durable desk for students or home offices with optional drawers.",
+        descDv: "ކިޔެވުމަށާއި އޮފީސް މަސައްކަތަށް ހާއްސަ ވަރުގަދަ މޭޒު.",
+        baseMvr: 2600
+      },
+      {
+        id: "side_table",
+        en: "Side Table",
+        dv: "ސައިޑް ޓޭބަލް",
+        descEn: "Compact bedside table with drawer and lower shelf storage.",
+        descDv: "އެނދު ކައިރީގައި ބަހައްޓާ ކުޑަ މޭޒު.",
+        baseMvr: 1400
+      },
+      {
+        id: "door",
+        en: "Custom Door",
+        dv: "ދޮރު",
+        descEn: "Solid heavy-duty interior or main entrance wooden door.",
+        descDv: "ގޭގެ އެތެރެއާއި ބޭރު ދޮރުތަކަށް ވަރުގަދަކޮށް ޖަހައިދޭ ލަކުޑި ދޮރު.",
+        baseMvr: 4500
+      },
+      {
+        id: "tv_rack",
+        en: "TV Rack",
+        dv: "ޓީވީ ރެކް",
+        descEn: "Modern entertainment console with cable space and storage cabinets.",
+        descDv: "ޓީވީއާއި ސާމާނު ބެހެއްޓޭނެ ޖާގައާއެކު ޖަހައިދޭ ޓީވީ ރެކް.",
+        baseMvr: 3400
+      }
+    ];
+
+    // Multiplier adjusts base item price based on chosen wood grade
+    const WOODS = [
+      { id: "mercantile", en: "Mercantile Hardwood", dv: "މާކަންޓައިލް ހާޑްވުޑް", noteEn: "Strong & budget-friendly", noteDv: "ވަރުގަދަ އަދި އަގުހެޔޮ", mult: 1.0 },
+      { id: "teak", en: "Teak (Haivakaru)", dv: "ހައިވަކަރު (ޓީކް)", noteEn: "Premium durability & grain", noteDv: "އެންމެ މޮޅު އަދި ދިގު މުއްދަތަކަށް ދެމިހުންނަ", mult: 1.65 },
+      { id: "balau", en: "Balau", dv: "ބަލާއު", noteEn: "Heavy-duty structural timber", noteDv: "ބަރު މަސައްކަތަށް ވަރަށް ވަރުގަދަ ލަކުޑިއެއް", mult: 1.35 },
+      { id: "pine", en: "Kiln-Dried Pine", dv: "ކިލްން-ޑްރައިޑް ޕައިން", noteEn: "Light color & smooth finish", noteDv: "އަލި ކުލައެއްގެ އޮމާން ލަކުޑިއެއް", mult: 0.95 },
+      { id: "marine_ply", en: "Marine Plywood", dv: "މެރިން ޕްލައިވުޑް", noteEn: "Moisture-resistant board", noteDv: "ތެތްކަމަށް ކެތްކުރާ ޕްލައިވުޑް", mult: 0.9 },
+      { id: "blockboard", en: "Blockboard", dv: "ބްލޮކްބޯޑް", noteEn: "Flat, warp-resistant panels", noteDv: "ސީދާކޮށް ހުންނަ ލުއި ބޯޑް", mult: 0.85 }
+    ];
+
+    // =========================================================
+    // APP LOGIC
+    // =========================================================
+    let currentLang = "en";
+
+    const UI_TEXT = {
+      en: {
+        langBtn: "ދިވެހި",
+        brandTitle: "Custom Woodwork & Furniture",
+        brandSub: "Handcrafted to Order • Maldives",
+        heroBadge: "Built to Order • Quality Timber",
+        heroTitle: "Custom Furniture Built to Your Exact Size & Wood Choice",
+        heroDesc: "Choose your furniture piece, select from 6 durable wood types, get an instant price estimate in MVR, and send your order straight to WhatsApp.",
+        heroCta: "Calculate Price & Order",
+        catTitle: "Furniture Catalog",
+        catSub: "Tap any item to load it into the price calculator below.",
+        selectBtn: "Select",
+        fromText: "From MVR",
+        woodTitle: "Available Wood & Board Options",
+        woodSub: "Every order is crafted using your preferred timber or board material.",
+        calcTitle: "Instant Cost Estimator & Order Request",
+        calcSub: "Select your options below to estimate the cost and send your order via WhatsApp.",
+        lblItem: "Furniture Item",
+        lblWood: "Wood / Material Type",
+        lblSize: "Size / Tier",
+        lblQty: "Quantity",
+        lblName: "Your Name *",
+        lblPhone: "Your Phone / Viber / WhatsApp *",
+        lblAddress: "Island / Delivery Address *",
+        lblNotes: "Custom Dimensions or Notes (Optional)",
+        phName: "e.g. Ahmed Ali",
+        phPhone: "e.g. 7XXXXXX",
+        phAddress: "e.g. N. Manadhoo / Male' Boat",
+        phNotes: "e.g. 6ft x 5ft, natural varnish finish...",
+        sumTitle: "Order Summary",
+        sumItemLbl: "Item:",
+        sumWoodLbl: "Wood:",
+        sumSizeLbl: "Size & Qty:",
+        estLabel: "Estimated Total (MVR)",
+        waBtn: "Send Order via WhatsApp",
+        estNote: "* Final price may vary slightly depending on custom measurements, hardware, and island boat freight.",
+        footerWorkshop: "Custom Woodwork & Furniture • WhatsApp: +960 7429284",
+        footerPrivacy: "Privacy Policy",
+        footerTerms: "Ordering & Delivery Terms",
+        alertMissing: "Please enter your Name, Phone number, and Island/Address before sending your order."
+      },
+      dv: {
+        langBtn: "English",
+        brandTitle: "ކަސްޓަމް ވުޑްވޯކް އެންޑް ފަރުނީޗަރު",
+        brandSub: "އޯޑަރަށް ޖަހައިދޭ ފަރުނީޗަރު • ދިވެހިރާއްޖެ",
+        heroBadge: "އޯޑަރަށް ޖަހައިދެވޭ • ކޮލިޓީ ލަކުޑި",
+        heroTitle: "ބޭނުންވާ ސައިޒަކާއި ލަކުޑިއަކުން ފަރުނީޗަރު ޖަހައިދެން",
+        heroDesc: "ބޭނުންވާ ފަރުނީޗަރާއި ލަކުޑީގެ ބާވަތް ހިޔާރުކޮށް، ވަގުތުން އަގު ބަލާލުމަށްފަހު ވަޓްސްއެޕް މެދުވެރިކޮށް އޯޑަރު ފޮނުވާލައްވާ.",
+        heroCta: "އަގު ބަލާ އަދި އޯޑަރު ކުރޭ",
+        catTitle: "ފަރުނީޗަރު ކެޓަލޮގް",
+        catSub: "އަގު ބެލުމަށް ބޭނުންވާ އައިޓަމަކަށް ފިއްތާލައްވާ.",
+        selectBtn: "ހިޔާރުކުރޭ",
+        fromText: "ފެށޭ އަގު MVR",
+        woodTitle: "ލިބެންހުރި ލަކުޑިއާއި ބޯޑުގެ ބާވަތްތައް",
+        woodSub: "ކޮންމެ އޯޑަރެއްވެސް ޖަހައިދެވޭނީ ތިޔަބޭފުޅުން ހިޔާރުކުރައްވާ ލަކުޑިއަކުން.",
+        calcTitle: "އަގު ބަލާ ކެލްކިއުލޭޓަރު އަދި އޯޑަރު ފޯމް",
+        calcSub: "ތިރީގައިވާ ބައިތައް ފުރިހަމަކުރުމަށްފަހު ވަޓްސްއެޕްއަށް އޯޑަރު ފޮނުވާލައްވާ.",
+        lblItem: "ފަރުނީޗަރުގެ ބާވަތް",
+        lblWood: "ލަކުޑި / ބޯޑުގެ ބާވަތް",
+        lblSize: "ސައިޒް",
+        lblQty: "އަދަދު",
+        lblName: "ނަން *",
+        lblPhone: "ފޯނު / ވައިބަރ / ވަޓްސްއެޕް ނަންބަރު *",
+        lblAddress: "ރަށް / އެޑްރެސް *",
+        lblNotes: "އިތުރު މައުލޫމާތު ނުވަތަ ސައިޒް (އޮޕްޝަނަލް)",
+        phName: "މިސާލަކަށް: އަހުމަދު އަލީ",
+        phPhone: "މިސާލަކަށް: 7XXXXXX",
+        phAddress: "މިސާލަކަށް: ނ. މަނަދ
