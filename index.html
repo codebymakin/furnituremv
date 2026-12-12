@@ -376,35 +376,59 @@
       font-size: 0.95rem;
     }
 
-    .selected-chips {
+    .per-item-list {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
     }
 
-    .item-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .per-item-card {
       background: var(--surface);
-      border: 1px solid var(--wood-accent);
-      color: var(--wood-dark);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.83rem;
-      font-weight: 600;
-      max-width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr auto;
+      gap: 10px;
+      align-items: center;
+      min-width: 0;
     }
 
-    .item-chip button {
-      background: none;
-      border: none;
-      color: var(--wood-mid);
+    @media (max-width: 640px) {
+      .per-item-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .per-item-title {
+      font-weight: 700;
+      color: var(--wood-dark);
+      font-size: 0.92rem;
+      min-width: 0;
+    }
+
+    .per-item-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .remove-item-btn {
+      background: var(--surface-alt);
+      color: var(--wood-dark);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
-      padding: 0 2px;
-      font-size: 0.9rem;
-      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .remove-item-btn:hover {
+      background: #e6d8c5;
     }
 
     .form-grid {
@@ -442,10 +466,10 @@
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 9px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-family: inherit;
       background: #fcfaf7;
       color: var(--text);
@@ -481,7 +505,7 @@
     .line-items-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 12px;
     }
 
@@ -491,12 +515,14 @@
       align-items: baseline;
       gap: 8px;
       font-size: 0.88rem;
-      padding-bottom: 6px;
+      padding-bottom: 8px;
       border-bottom: 1px dashed rgba(104, 88, 76, 0.25);
     }
 
-    .line-item-row span {
-      min-width: 0;
+    .line-item-meta {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     .line-item-row strong {
@@ -609,7 +635,7 @@
     <div class="hero-inner">
       <div class="badge" id="heroBadge">Built to Order &bull; Quality Timber</div>
       <h2 id="heroTitle">Custom Furniture Built to Your Exact Size &amp; Wood Choice</h2>
-      <p id="heroDesc">Select one or multiple furniture pieces, pick your wood or board type, get an instant price estimate in MVR, and send your order straight to WhatsApp.</p>
+      <p id="heroDesc">Pick one or multiple furniture pieces, choose a specific wood for each piece, get an instant price estimate in MVR, and send your order straight to WhatsApp.</p>
       <a href="#order-section" class="cta-btn" id="heroCta">Calculate Price &amp; Order</a>
     </div>
   </section>
@@ -623,35 +649,30 @@
 
     <div class="section-head">
       <h2 class="section-title" id="woodTitle">Available Wood &amp; Board Options</h2>
-      <p class="section-sub" id="woodSub">Tap a wood or board option to apply it to your selected items.</p>
+      <p class="section-sub" id="woodSub">Tap a wood card to set that wood on your active piece (or choose a different wood for each item below).</p>
     </div>
     <div class="wood-grid" id="woodGrid"></div>
 
     <section id="order-section">
       <div class="section-head">
         <h2 class="section-title" id="calcTitle">Instant Cost Estimator &amp; Order Request</h2>
-        <p class="section-sub" id="calcSub">Customize your selected items, estimate the total MVR cost, and send via WhatsApp.</p>
+        <p class="section-sub" id="calcSub">Pick a wood type for each furniture piece, estimate the total MVR cost, and send via WhatsApp.</p>
       </div>
 
       <div class="order-box">
         <div>
           <div class="selected-items-box">
             <div class="selected-items-header">
-              <strong id="selectedItemsLbl">Selected Furniture Pieces</strong>
-              <span class="note" id="selectedCountLbl">1 item selected</span>
+              <strong id="selectedItemsLbl">Selected Pieces &amp; Wood Choices</strong>
+              <span class="note" id="selectedCountLbl">1 piece selected</span>
             </div>
-            <div class="selected-chips" id="selectedChips"></div>
+            <div class="per-item-list" id="perItemList"></div>
           </div>
 
           <div class="form-grid">
             <div class="form-group">
               <label for="addItemSelect" id="lblAddItem">Add Another Furniture Piece</label>
               <select id="addItemSelect"></select>
-            </div>
-
-            <div class="form-group">
-              <label for="woodSelect" id="lblWood">Wood / Material Type</label>
-              <select id="woodSelect"></select>
             </div>
 
             <div class="form-group">
@@ -668,14 +689,14 @@
               <input type="number" id="qtyInput" value="1" min="1" max="20" />
             </div>
 
-            <div class="form-group full">
-              <label for="custDimensions" id="lblDimensions">Exact Dimensions (Width &times; Length &times; Height)</label>
-              <input type="text" id="custDimensions" placeholder="e.g. Bed 6ft x 5ft, Side table 2ft x 1.5ft" />
-            </div>
-
             <div class="form-group">
               <label for="custName" id="lblName">Your Name *</label>
               <input type="text" id="custName" placeholder="e.g. Ahmed Ali" />
+            </div>
+
+            <div class="form-group full">
+              <label for="custDimensions" id="lblDimensions">Exact Dimensions (Width &times; Length &times; Height)</label>
+              <input type="text" id="custDimensions" placeholder="e.g. Bed 6ft x 5ft, Side table 2ft x 1.5ft" />
             </div>
 
             <div class="form-group">
@@ -683,7 +704,7 @@
               <input type="tel" id="custPhone" placeholder="e.g. 7XXXXXX" />
             </div>
 
-            <div class="form-group full">
+            <div class="form-group">
               <label for="custAddress" id="lblAddress">Island / Delivery Address *</label>
               <input type="text" id="custAddress" placeholder="e.g. N. Manadhoo / Male' Boat" />
             </div>
@@ -699,10 +720,6 @@
           <div>
             <h3 id="sumTitle">Order Summary</h3>
             <div class="line-items-list" id="lineItemsList"></div>
-            <div class="summary-row">
-              <span id="sumWoodLbl">Wood:</span>
-              <strong id="sumWoodVal">-</strong>
-            </div>
             <div class="summary-row">
               <span id="sumSizeLbl">Size &amp; Qty / Piece:</span>
               <strong id="sumSizeVal">-</strong>
@@ -757,7 +774,10 @@
     ];
 
     let currentLang = "en";
-    let selectedProductIds = [PRODUCTS[0].id];
+    let selectedEntries = [
+      { productId: PRODUCTS[0].id, woodId: WOODS[0].id }
+    ];
+    let activeEntryIndex = 0;
 
     const UI_TEXT = {
       en: {
@@ -766,21 +786,21 @@
         brandSub: "Handcrafted to Order • Maldives",
         heroBadge: "Built to Order • Quality Timber",
         heroTitle: "Custom Furniture Built to Your Exact Size & Wood Choice",
-        heroDesc: "Select one or multiple furniture pieces, pick your wood or board type, get an instant price estimate in MVR, and send your order straight to WhatsApp.",
+        heroDesc: "Pick one or multiple furniture pieces, choose a specific wood for each piece, get an instant price estimate in MVR, and send your order straight to WhatsApp.",
         heroCta: "Calculate Price & Order",
         catTitle: "Furniture Catalog",
         catSub: "Tap any item to add or remove it from your order list (you can select multiple pieces).",
         addBtn: "+ Add",
         addedBtn: "Selected ✓",
+        removeBtn: "Remove",
         fromText: "From MVR",
         woodTitle: "Available Wood & Board Options",
-        woodSub: "Tap a wood or board option to apply it to your selected items.",
+        woodSub: "Tap a wood card to set that wood on your active piece (or choose a different wood for each item below).",
         calcTitle: "Instant Cost Estimator & Order Request",
-        calcSub: "Customize your selected items, estimate the total MVR cost, and send via WhatsApp.",
-        selectedItemsLbl: "Selected Furniture Pieces",
+        calcSub: "Pick a wood type for each furniture piece, estimate the total MVR cost, and send via WhatsApp.",
+        selectedItemsLbl: "Selected Pieces & Wood Choices",
         lblAddItem: "Add Another Furniture Piece",
         addOptionDefault: "+ Choose an item to add...",
-        lblWood: "Wood / Material Type",
         lblSize: "Size / Tier",
         lblQty: "Quantity Per Piece",
         lblDimensions: "Exact Dimensions (Width × Length × Height)",
@@ -794,7 +814,6 @@
         phAddress: "e.g. N. Manadhoo / Male' Boat",
         phNotes: "e.g. Natural matte varnish, soft-close drawer slides...",
         sumTitle: "Order Summary",
-        sumWoodLbl: "Wood:",
         sumSizeLbl: "Size & Qty / Piece:",
         estLabel: "Estimated Total (MVR)",
         waBtn: "Send Order via WhatsApp",
@@ -811,21 +830,21 @@
         brandSub: "އޯޑަރަށް ޖަހައިދޭ ފަރުނީޗަރު • ދިވެހިރާއްޖެ",
         heroBadge: "އޯޑަރަށް ޖަހައިދެވޭ • ކޮލިޓީ ލަކުޑި",
         heroTitle: "ބޭނުންވާ ސައިޒަކާއި ލަކުޑިއަކުން ފަރުނީޗަރު ޖަހައިދެން",
-        heroDesc: "ބޭނުންވާ އެއް ފަރުނީޗަރު ނުވަތަ ގިނަ ފަރުނީޗަރު ހިޔާރުކޮށް، ލަކުޑީގެ ބާވަތް ނަގައި، ވަގުތުން އަގު ބަލާލުމަށްފަހު ވަޓްސްއެޕް މެދުވެރިކޮށް އޯޑަރު ފޮނުވާލައްވާ.",
+        heroDesc: "ބޭނުންވާ އެއް ފަރުނީޗަރު ނުވަތަ ގިނަ ފަރުނީޗަރު ހިޔާރުކޮށް، ކޮންމެ އެއްޗަކަށް ވަކި ލަކުޑިއެއް ނަގައި، ވަގުތުން އަގު ބަލާލުމަށްފަހު ވަޓްސްއެޕް މެދުވެރިކޮށް އޯޑަރު ފޮނުވާލައްވާ.",
         heroCta: "އަގު ބަލާ އަދި އޯޑަރު ކުރޭ",
         catTitle: "ފަރުނީޗަރު ކެޓަލޮގް",
         catSub: "އޯޑަރު ލިސްޓަށް އެއްޗެއް އިތުރުކުރުމަށް ނުވަތަ އުނިކުރުމަށް ފިއްތާލައްވާ (އެއްފަހަރާ ގިނަ އެތި ހިޔާރުކުރެވޭނެ).",
         addBtn: "+ އިތުރުކުރޭ",
         addedBtn: "ހިޔާރުކުރެވިފައި ✓",
+        removeBtn: "ފުހެލާ",
         fromText: "ފެށޭ އަގު MVR",
         woodTitle: "ލިބެންހުރި ލަކުޑިއާއި ބޯޑުގެ ބާވަތްތައް",
-        woodSub: "އަގަށް ބަދަލު ގެނައުމަށް ބޭނުންވާ ލަކުޑިއަކަށް ފިއްތާލައްވާ.",
+        woodSub: "ހިޔާރުކުރި އައިޓަމަކަށް ލަކުޑި ޖެއްސުމަށް ލަކުޑި ކާޑަކަށް ފިއްތާލައްވާ (ނުވަތަ ތިރިން ކޮންމެ އެއްޗަކަށް ވަކި ލަކުޑިއެއް ނަންގަވާ).",
         calcTitle: "އަގު ބަލާ ކެލްކިއުލޭޓަރު އަދި އޯޑަރު ފޯމް",
-        calcSub: "ހިޔާރުކުރި ތަކެތީގެ ތަފްސީލު ފުރިހަމަކޮށް، ޖުމްލަ އަގު ބަލާ، ވަޓްސްއެޕްއަށް އޯޑަރު ފޮނުވާލައްވާ.",
-        selectedItemsLbl: "ހިޔާރުކޮށްފައިވާ ފަރުނީޗަރުތައް",
+        calcSub: "ހިޔާރުކުރި ކޮންމެ ފަރުނީޗަރަކަށް ލަކުޑީގެ ބާވަތް ނަގައި، ޖުމްލަ އަގު ބަލާ، ވަޓްސްއެޕްއަށް އޯޑަރު ފޮނުވާލައްވާ.",
+        selectedItemsLbl: "ހިޔާރުކުރި ފަރުނީޗަރުތަކާއި ލަކުޑީގެ ބާވަތްތައް",
         lblAddItem: "އިތުރު ފަރުނީޗަރެއް އިތުރުކުރޭ",
         addOptionDefault: "+ އިތުރުކުރާނެ އެއްޗެއް ނަންގަވާ...",
-        lblWood: "ލަކުޑި / ބޯޑުގެ ބާވަތް",
         lblSize: "ސައިޒް",
         lblQty: "އަދަދު (ކޮންމެ އެއްޗަކުން)",
         lblDimensions: "ސީދާ މިނެކިރުން (ފުޅާމިން × ދިގުމިން × އުސްމިން)",
@@ -839,7 +858,6 @@
         phAddress: "މިސާލަކަށް: ނ. މަނަދޫ / މާލޭ ބޯޓު",
         phNotes: "މިސާލަކަށް: ނެޗުރަލް މެޓް ވާނިޝް...",
         sumTitle: "އޯޑަރުގެ ހުލާސާ",
-        sumWoodLbl: "ލަކުޑި:",
         sumSizeLbl: "ސައިޒް އަދި އަދަދު:",
         estLabel: "ލަފާކުރެވޭ ޖުމްލަ އަގު (MVR)",
         waBtn: "ވަޓްސްއެޕް މެދުވެރިކޮށް އޯޑަރު ފޮނުވާ",
@@ -858,25 +876,45 @@
       return pct > 0 ? "+" + pct + "%" : pct + "%";
     }
 
+    function getProductById(id) {
+      return PRODUCTS.find(function (p) { return p.id === id; }) || PRODUCTS[0];
+    }
+
+    function getWoodById(id) {
+      return WOODS.find(function (w) { return w.id === id; }) || WOODS[0];
+    }
+
+    function isProductSelected(productId) {
+      return selectedEntries.some(function (entry) { return entry.productId === productId; });
+    }
+
     function toggleProductSelection(productId) {
-      const idx = selectedProductIds.indexOf(productId);
-      if (idx > -1) {
-        selectedProductIds.splice(idx, 1);
+      const existingIndex = selectedEntries.findIndex(function (entry) { return entry.productId === productId; });
+      if (existingIndex > -1) {
+        selectedEntries.splice(existingIndex, 1);
+        activeEntryIndex = Math.max(0, Math.min(activeEntryIndex, selectedEntries.length - 1));
       } else {
-        selectedProductIds.push(productId);
+        const defaultWood = selectedEntries.length > 0 ? selectedEntries[activeEntryIndex].woodId : WOODS[0].id;
+        selectedEntries.push({ productId: productId, woodId: defaultWood });
+        activeEntryIndex = selectedEntries.length - 1;
       }
-      renderCatalogAndWoods();
+      renderAll();
       calculateTotal();
     }
 
-    function renderCatalogAndWoods() {
+    function removeEntryAt(index) {
+      if (index < 0 || index >= selectedEntries.length) return;
+      selectedEntries.splice(index, 1);
+      activeEntryIndex = Math.max(0, Math.min(activeEntryIndex, selectedEntries.length - 1));
+      renderAll();
+      calculateTotal();
+    }
+
+    function renderAll() {
       const t = UI_TEXT[currentLang];
       const productGrid = document.getElementById("productGrid");
       const woodGrid = document.getElementById("woodGrid");
       const addItemSelect = document.getElementById("addItemSelect");
-      const woodSelect = document.getElementById("woodSelect");
-
-      const prevWood = woodSelect.value || WOODS[0].id;
 
       productGrid.textContent = "";
       addItemSelect.textContent = "";
@@ -890,10 +928,10 @@
         const p = PRODUCTS[i];
         const name = currentLang === "en" ? p.en : p.dv;
         const desc = currentLang === "en" ? p.descEn : p.descDv;
-        const isSelected = selectedProductIds.indexOf(p.id) > -1;
+        const selected = isProductSelected(p.id);
 
         const card = document.createElement("div");
-        card.className = "card" + (isSelected ? " active" : "");
+        card.className = "card" + (selected ? " active" : "");
 
         const topDiv = document.createElement("div");
         const h3 = document.createElement("h3");
@@ -912,7 +950,7 @@
         const selectBtn = document.createElement("button");
         selectBtn.type = "button";
         selectBtn.className = "select-item-btn";
-        selectBtn.textContent = isSelected ? t.addedBtn : t.addBtn;
+        selectBtn.textContent = selected ? t.addedBtn : t.addBtn;
         selectBtn.addEventListener("click", function () {
           toggleProductSelection(p.id);
         });
@@ -930,18 +968,17 @@
         addItemSelect.appendChild(opt);
       }
 
+      const activeWoodId = selectedEntries[activeEntryIndex] ? selectedEntries[activeEntryIndex].woodId : WOODS[0].id;
       woodGrid.textContent = "";
-      woodSelect.textContent = "";
 
       for (let j = 0; j < WOODS.length; j++) {
         const w = WOODS[j];
         const name = currentLang === "en" ? w.en : w.dv;
         const note = currentLang === "en" ? w.noteEn : w.noteDv;
-        const isWoodSelected = w.id === prevWood;
 
         const pill = document.createElement("button");
         pill.type = "button";
-        pill.className = "wood-pill" + (isWoodSelected ? " active" : "");
+        pill.className = "wood-pill" + (w.id === activeWoodId ? " active" : "");
 
         const topRow = document.createElement("div");
         topRow.className = "wood-top";
@@ -960,19 +997,15 @@
         pill.appendChild(topRow);
         pill.appendChild(span);
         pill.addEventListener("click", function () {
-          woodSelect.value = w.id;
-          syncWoodHighlight();
-          calculateTotal();
+          if (selectedEntries.length > 0) {
+            selectedEntries[activeEntryIndex].woodId = w.id;
+            renderPerItemList();
+            syncWoodPillHighlight();
+            calculateTotal();
+          }
         });
         woodGrid.appendChild(pill);
-
-        const opt = document.createElement("option");
-        opt.value = w.id;
-        opt.textContent = name;
-        woodSelect.appendChild(opt);
       }
-
-      woodSelect.value = prevWood;
 
       const sizeSelect = document.getElementById("sizeSelect");
       for (let k = 0; k < sizeSelect.options.length; k++) {
@@ -980,58 +1013,97 @@
         opt.textContent = currentLang === "en" ? opt.dataset.en : opt.dataset.dv;
       }
 
-      renderSelectedChips();
+      renderPerItemList();
     }
 
-    function renderSelectedChips() {
-      const chipsWrap = document.getElementById("selectedChips");
+    function syncWoodPillHighlight() {
+      const activeWoodId = selectedEntries[activeEntryIndex] ? selectedEntries[activeEntryIndex].woodId : WOODS[0].id;
+      const pills = document.querySelectorAll("#woodGrid .wood-pill");
+      for (let j = 0; j < pills.length; j++) {
+        const woodObj = WOODS[j];
+        pills[j].classList.toggle("active", woodObj && woodObj.id === activeWoodId);
+      }
+    }
+
+    function renderPerItemList() {
+      const t = UI_TEXT[currentLang];
+      const listEl = document.getElementById("perItemList");
       const countLbl = document.getElementById("selectedCountLbl");
-      chipsWrap.textContent = "";
+      listEl.textContent = "";
 
       if (currentLang === "en") {
-        countLbl.textContent = selectedProductIds.length + (selectedProductIds.length === 1 ? " piece selected" : " pieces selected");
+        countLbl.textContent = selectedEntries.length + (selectedEntries.length === 1 ? " piece selected" : " pieces selected");
       } else {
-        countLbl.textContent = selectedProductIds.length + " ފަރުނީޗަރު ހިޔާރުކުރެވިފައި";
+        countLbl.textContent = selectedEntries.length + " ފަރުނީޗަރު ހިޔާރުކުރެވިފައި";
       }
 
-      for (let i = 0; i < selectedProductIds.length; i++) {
-        const pid = selectedProductIds[i];
-        const prod = PRODUCTS.find(function (p) { return p.id === pid; });
-        if (!prod) continue;
+      if (selectedEntries.length === 0) {
+        const emptyNote = document.createElement("p");
+        emptyNote.className = "note";
+        emptyNote.textContent = currentLang === "en"
+          ? "No pieces selected yet. Tap + Add on any furniture card above or choose one below."
+          : "އަދި އެއްވެސް ފަރުނީޗަރެއް ހިޔާރުނުކުރެވޭ. މަތީގައިވާ ކާޑަކުން ނުވަތަ ތިރިން ހިޔާރުކުރައްވާ.";
+        listEl.appendChild(emptyNote);
+        return;
+      }
 
-        const chip = document.createElement("span");
-        chip.className = "item-chip";
+      for (let i = 0; i < selectedEntries.length; i++) {
+        const entry = selectedEntries[i];
+        const prod = getProductById(entry.productId);
+        const wood = getWoodById(entry.woodId);
 
-        const labelSpan = document.createElement("span");
-        labelSpan.textContent = currentLang === "en" ? prod.en : prod.dv;
+        const rowCard = document.createElement("div");
+        rowCard.className = "per-item-card";
+
+        const titleDiv = document.createElement("div");
+        titleDiv.className = "per-item-title";
+        titleDiv.textContent = (i + 1) + ". " + (currentLang === "en" ? prod.en : prod.dv);
+
+        const subSpan = document.createElement("span");
+        subSpan.className = "per-item-sub";
+        subSpan.textContent = (currentLang === "en" ? wood.en : wood.dv) + " (" + formatRateChip(wood.mult) + ")";
+        titleDiv.appendChild(subSpan);
+
+        const woodSelect = document.createElement("select");
+        woodSelect.setAttribute("aria-label", "Wood for " + prod.en);
+        for (let wIdx = 0; wIdx < WOODS.length; wIdx++) {
+          const wOpt = WOODS[wIdx];
+          const optionEl = document.createElement("option");
+          optionEl.value = wOpt.id;
+          optionEl.textContent = (currentLang === "en" ? wOpt.en : wOpt.dv) + " (" + formatRateChip(wOpt.mult) + ")";
+          if (wOpt.id === entry.woodId) optionEl.selected = true;
+          woodSelect.appendChild(optionEl);
+        }
+
+        woodSelect.addEventListener("focus", function () {
+          activeEntryIndex = i;
+          syncWoodPillHighlight();
+        });
+
+        woodSelect.addEventListener("change", function (e) {
+          activeEntryIndex = i;
+          selectedEntries[i].woodId = e.target.value;
+          subSpan.textContent = (currentLang === "en" ? getWoodById(e.target.value).en : getWoodById(e.target.value).dv) + " (" + formatRateChip(getWoodById(e.target.value).mult) + ")";
+          syncWoodPillHighlight();
+          calculateTotal();
+        });
 
         const removeBtn = document.createElement("button");
         removeBtn.type = "button";
-        removeBtn.setAttribute("aria-label", "Remove " + prod.en);
-        removeBtn.textContent = "×";
+        removeBtn.className = "remove-item-btn";
+        removeBtn.textContent = t.removeBtn;
         removeBtn.addEventListener("click", function () {
-          toggleProductSelection(prod.id);
+          removeEntryAt(i);
         });
 
-        chip.appendChild(labelSpan);
-        chip.appendChild(removeBtn);
-        chipsWrap.appendChild(chip);
-      }
-    }
-
-    function syncWoodHighlight() {
-      const selectedWoodId = document.getElementById("woodSelect").value;
-      const pills = document.querySelectorAll("#woodGrid .wood-pill");
-      for (let j = 0; j < pills.length; j++) {
-        const wName = pills[j].querySelector("strong").textContent;
-        const matchedWood = WOODS.find(function (w) { return w.en === wName || w.dv === wName; });
-        pills[j].classList.toggle("active", matchedWood && matchedWood.id === selectedWoodId);
+        rowCard.appendChild(titleDiv);
+        rowCard.appendChild(woodSelect);
+        rowCard.appendChild(removeBtn);
+        listEl.appendChild(rowCard);
       }
     }
 
     function calculateTotal() {
-      const selectedWoodId = document.getElementById("woodSelect").value;
-      const wood = WOODS.find(function (w) { return w.id === selectedWoodId; }) || WOODS[0];
       const sizeSelect = document.getElementById("sizeSelect");
       const sizeOpt = sizeSelect.options[sizeSelect.selectedIndex];
       const sizeMult = parseFloat(sizeSelect.value) || 1;
@@ -1041,45 +1113,51 @@
       lineItemsList.textContent = "";
 
       let grandTotal = 0;
-      const orderItems = [];
+      const computedItems = [];
 
-      for (let i = 0; i < selectedProductIds.length; i++) {
-        const pid = selectedProductIds[i];
-        const prod = PRODUCTS.find(function (p) { return p.id === pid; });
-        if (!prod) continue;
+      for (let i = 0; i < selectedEntries.length; i++) {
+        const entry = selectedEntries[i];
+        const prod = getProductById(entry.productId);
+        const wood = getWoodById(entry.woodId);
 
         const unitPrice = Math.round((prod.baseMvr * wood.mult * sizeMult) / 50) * 50;
         const lineTotal = unitPrice * qtyPerItem;
         grandTotal += lineTotal;
 
-        const itemLabel = currentLang === "en" ? prod.en : prod.dv;
+        const prodName = currentLang === "en" ? prod.en : prod.dv;
+        const woodName = currentLang === "en" ? wood.en : wood.dv;
+
         const row = document.createElement("div");
         row.className = "line-item-row";
 
-        const nameSpan = document.createElement("span");
-        nameSpan.textContent = itemLabel + " × " + qtyPerItem;
+        const leftWrap = document.createElement("span");
+        leftWrap.textContent = prodName + " × " + qtyPerItem;
+
+        const metaSpan = document.createElement("span");
+        metaSpan.className = "line-item-meta";
+        metaSpan.textContent = woodName;
+        leftWrap.appendChild(metaSpan);
 
         const priceStrong = document.createElement("strong");
         priceStrong.textContent = "MVR " + lineTotal.toLocaleString();
 
-        row.appendChild(nameSpan);
+        row.appendChild(leftWrap);
         row.appendChild(priceStrong);
         lineItemsList.appendChild(row);
 
-        orderItems.push({
+        computedItems.push({
           product: prod,
+          wood: wood,
           qty: qtyPerItem,
           lineTotal: lineTotal
         });
       }
 
-      document.getElementById("sumWoodVal").textContent = currentLang === "en" ? wood.en : wood.dv;
       document.getElementById("sumSizeVal").textContent = sizeOpt.text + " × " + qtyPerItem;
       document.getElementById("totalPrice").textContent = "MVR " + grandTotal.toLocaleString();
 
       return {
-        items: orderItems,
-        wood: wood,
+        items: computedItems,
         sizeEn: sizeOpt.dataset.en,
         sizeDv: sizeOpt.dataset.dv,
         qtyPerItem: qtyPerItem,
@@ -1105,7 +1183,7 @@
       document.getElementById("custAddress").placeholder = t.phAddress;
       document.getElementById("custNotes").placeholder = t.phNotes;
 
-      renderCatalogAndWoods();
+      renderAll();
       calculateTotal();
     }
 
@@ -1116,7 +1194,7 @@
       const dimensions = document.getElementById("custDimensions").value.trim();
       const notes = document.getElementById("custNotes").value.trim();
 
-      if (selectedProductIds.length === 0) {
+      if (selectedEntries.length === 0) {
         alert(UI_TEXT[currentLang].alertNoItems);
         return;
       }
@@ -1127,15 +1205,17 @@
       }
 
       const order = calculateTotal();
-      const itemLines = order.items.map(function (entry, index) {
-        return (index + 1) + ". " + entry.product.en + " (" + entry.product.dv + ") — Qty: " + entry.qty + " (Est. MVR " + entry.lineTotal.toLocaleString() + ")";
+      const itemLines = order.items.map(function (itemEntry, idx) {
+        return (idx + 1) + ". " +
+          itemEntry.product.en + " (" + itemEntry.product.dv + ") — " +
+          "Wood: " + itemEntry.wood.en + " (" + itemEntry.wood.dv + ") — " +
+          "Qty: " + itemEntry.qty + " (Est. MVR " + itemEntry.lineTotal.toLocaleString() + ")";
       });
 
       const lines = [
         "*NEW FURNITURE ORDER REQUEST*",
-        "*Selected Items:*",
+        "*Items & Wood Selection:*",
         itemLines.join("\n"),
-        "*Wood:* " + order.wood.en + " (" + order.wood.dv + ")",
         "*Size Tier:* " + order.sizeEn + " (" + order.sizeDv + ")",
         dimensions ? "*Dimensions:* " + dimensions : "",
         "*Estimated Total:* MVR " + order.total.toLocaleString(),
@@ -1154,22 +1234,20 @@
     document.getElementById("langToggle").addEventListener("click", toggleLanguage);
     document.getElementById("addItemSelect").addEventListener("change", function (e) {
       const val = e.target.value;
-      if (val && selectedProductIds.indexOf(val) === -1) {
-        selectedProductIds.push(val);
-        renderCatalogAndWoods();
+      if (val && !isProductSelected(val)) {
+        const defaultWood = selectedEntries.length > 0 ? selectedEntries[activeEntryIndex].woodId : WOODS[0].id;
+        selectedEntries.push({ productId: val, woodId: defaultWood });
+        activeEntryIndex = selectedEntries.length - 1;
+        renderAll();
         calculateTotal();
       }
       e.target.value = "";
-    });
-    document.getElementById("woodSelect").addEventListener("change", function () {
-      syncWoodHighlight();
-      calculateTotal();
     });
     document.getElementById("sizeSelect").addEventListener("change", calculateTotal);
     document.getElementById("qtyInput").addEventListener("input", calculateTotal);
     document.getElementById("waBtn").addEventListener("click", sendWhatsAppOrder);
 
-    renderCatalogAndWoods();
+    renderAll();
     calculateTotal();
   </script>
 </body>
